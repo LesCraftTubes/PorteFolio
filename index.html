@@ -14,13 +14,76 @@
             align-items: center;
 
             background-color: #1a1a1a;
-            padding: 10px 30px;
+            padding: 10px 20px;
         }
 
-        nav {
+        .navbar_container {
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            flex-wrap: wrap;
+
+        }
+
+        .navbar_link {
+            color: #f8f7f6;
+            border-radius: .38rem;
+            padding: .8rem 1.5rem .75rem;
+            background-color: #2e2e2e;
+            transition: background-color .2s;
+
+        }
+
+        .navbar_link:hover {
+            background-color: #4d4d4d;
+            transition: background-color .2s;
+        }
+
+        .w-nav-link {
+            vertical-align: top;
+            text-align: left;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 20px;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+        }
+
+        body {
+            color: #333;
+            background-color: #0e0e0e;
+            min-height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        h1 {
+            background-color: #0000;
+            text-align: center;
+            color: rgb(254, 254, 254);
+            align-items: center;
+        }
+
+        .headersite {
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100svh - 6rem);
+            max-height: 60rem;
+            display: flex;
+        }
+
+        /* nav {
             display: flex;
             flex-wrap: wrap;
             gap: 4px;
+            margin: 5px
         }
 
         nav a {
@@ -35,7 +98,7 @@
         nav a:hover {
             border-color: #ffeb69;
 
-        }
+        } */
 
         .nom {
             color: #f8f7f6
@@ -44,18 +107,17 @@
 
     <header>
         <p class="nom">Tao BART--BROUTIN</p>
-        <nav>
-            <a href="#cv">CV</a>
-            <a href="#projets">Projets</a>
-            <a href="#certifications">Certifications</a>
-            <a href="#stages">Stages</a>
-            <a href="#veille">Veille</a>
-            <a href="#passions">Passions</a>
-        </nav>
+        <div class="navbar_container">
+            <a href="#cv" class="navbar_link w-nav-link">CV</a>
+            <a href="#projets" class="navbar_link w-nav-link">Projets</a>
+            <a href="#certifications" class="navbar_link w-nav-link">Certifications</a>
+            <a href="#stages" class="navbar_link w-nav-link">Stages</a>
+            <a href="#veille" class="navbar_link w-nav-link">Veille</a>
+            <a href="#passions" class="navbar_link w-nav-link">Passions</a>
+        </div>
     </header>
 
 
 <body>
-    <p>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>a<br>
-    </p>
+    <h1 class="headersite">Bienvenue sur mon portefolio</h1>
 </body>
