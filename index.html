@@ -6,56 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio - Tao BART--BROUTIN | BTS SIO</title>
     <style>
-        header {
-            position: sticky;
-            top: 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            background-color: #1a1a1a;
-            padding: 10px 20px;
+        * {
+            box-sizing: border-box;
         }
 
-        .navbar_container {
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-            height: 100%;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            flex-wrap: wrap;
-
-        }
-
-        .navbar_link {
-            color: #f8f7f6;
-            border-radius: .38rem;
-            padding: .8rem 1.5rem .75rem;
-            background-color: #2e2e2e;
-            transition: background-color .2s;
-
-        }
-
-        .navbar_link:hover {
-            background-color: #4d4d4d;
-            transition: background-color .2s;
-        }
-
-        .w-nav-link {
-            vertical-align: top;
-            text-align: left;
-            margin-left: auto;
-            margin-right: auto;
-            padding: 20px;
-            text-decoration: none;
-            display: inline-block;
-            position: relative;
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            color: #333;
+            color: #afadad;
             background-color: #0e0e0e;
             min-height: 100%;
             margin: 0;
@@ -64,60 +24,328 @@
             line-height: 20px;
         }
 
-        h1 {
-            background-color: #0000;
-            text-align: center;
-            color: rgb(254, 254, 254);
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
             align-items: center;
+            background-color: rgba(26, 26, 26, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #2a2a2a;
+            padding: 14px 40px;
+        }
+
+        .nom {
+            color: #f8f7f6;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .nom span {
+            color: #e73c3c;
+        }
+
+        .navbar_container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .navbar_link {
+            color: #d4d4d4;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background-color: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .navbar_link:hover {
+            color: #ffffff;
+            background-color: #262626;
+        }
+
+        h1 {
+            color: rgb(254, 254, 254);
+            margin: 0;
         }
 
         .headersite {
+            display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            min-height: calc(100svh - 6rem);
+            min-height: calc(100svh - 65px);
             max-height: 60rem;
-            display: flex;
+            text-align: center;
+            padding: 0 20px;
+            scroll-margin-top: 65px;
         }
 
-        /* nav {
+        .titre-principal {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.3em;
+            margin-bottom: 12px;
+            font-size: 2.5rem;
+        }
+
+        .headersite .text-size-medium {
+            margin-top: 0;
+            max-width: 600px;
+            font-size: 1.13rem;
+            line-height: 1.6;
+        }
+
+        .walsh-text-burst {
+            color: #e73c3c;
+            padding-bottom: .2em;
+            padding-right: .1em;
+            display: inline-block;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .categorie-section {
+            padding: 60px 0;
+            border-top: 1px solid #222222;
+            scroll-margin-top: 65px;
+        }
+
+        .categorie-titre {
+            color: #f8f7f6;
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 24px;
+            border-left: 4px solid #e73c3c;
+            padding-left: 14px;
+        }
+
+        .contenu-zone {
+            background-color: #161616;
+            border: 1px solid #262626;
+            border-radius: 8px;
+            padding: 24px;
+            min-height: 150px;
+        }
+
+        .projets-grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .projet-carte {
+            background-color: #161616;
+            border: 1px solid #262626;
+            border-radius: 10px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .projet-carte:hover {
+            transform: translateY(-4px);
+            border-color: #e73c3c;
+        }
+
+        .projet-badge {
+            display: inline-block;
+            background-color: rgba(231, 60, 60, 0.15);
+            color: #e73c3c;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        .projet-carte h3 {
+            color: #f8f7f6;
+            font-size: 1.3rem;
+            margin: 0 0 10px 0;
+        }
+
+        .projet-carte p {
+            color: #afadad;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            margin: 0 0 16px 0;
+        }
+
+        .projet-carte code {
+            background-color: #242424;
+            color: #e73c3c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .projet-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px;
-            margin: 5px
+            gap: 8px;
+            margin-bottom: 20px;
         }
 
-        nav a {
-            color: #b89001;
-            text-decoration: none;
-            background-color: rgb(60, 60, 60);
-            padding: 5px 10px;
-            border: 2px solid transparent;
+        .tag {
+            background-color: #242424;
+            color: #d4d4d4;
+            font-size: 0.78rem;
+            padding: 4px 10px;
             border-radius: 5px;
+            border: 1px solid #333;
         }
 
-        nav a:hover {
-            border-color: #ffeb69;
+        .projet-lien {
+            display: inline-block;
+            text-align: center;
+            background-color: #e73c3c;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 10px 16px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
 
-        } */
+        .projet-lien:hover {
+            background-color: #c93030;
+        }
 
-        .nom {
-            color: #f8f7f6
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px 20px;
+            }
+
+            .navbar_container {
+                justify-content: center;
+            }
+
+            .titre-principal {
+                font-size: 1.8rem;
+                flex-wrap: wrap;
+            }
         }
     </style>
-
-    <header>
-        <p class="nom">Tao BART--BROUTIN</p>
-        <div class="navbar_container">
-            <a href="#cv" class="navbar_link w-nav-link">CV</a>
-            <a href="#projets" class="navbar_link w-nav-link">Projets</a>
-            <a href="#certifications" class="navbar_link w-nav-link">Certifications</a>
-            <a href="#stages" class="navbar_link w-nav-link">Stages</a>
-            <a href="#veille" class="navbar_link w-nav-link">Veille</a>
-            <a href="#passions" class="navbar_link w-nav-link">Passions</a>
-        </div>
-    </header>
-
+</head>
 
 <body>
-    <h1 class="headersite">Bienvenue sur mon portefolio</h1>
-</body>
+    <header>
+        <a href="#profil" class="nom">Tao <span>BART--BROUTIN</span></a>
+        <nav class="navbar_container">
+            <a href="#profil" class="navbar_link">Profil</a>
+            <a href="#projets" class="navbar_link">Projets</a>
+            <a href="#stages" class="navbar_link">Stages</a>
+            <a href="#certifications" class="navbar_link">Certifications</a>
+            <a href="#veille" class="navbar_link">Veille</a>
+            <a href="#cv" class="navbar_link">CV</a>
+            <a href="#passions" class="navbar_link">Passions</a>
+        </nav>
+    </header>
+
+    <section id="profil" class="headersite">
+        <h1 class="titre-principal">Bienvenue sur mon <strong class="walsh-text-burst">Portfolio</strong></h1>
+        <p class="text-size-medium">Je suis Tao BART--BROUTIN, étudiant en 1ᵉ année de BTS SIO, intéressé par le
+            développement informatique.</p>
+    </section>
+
+    <main>
+        <section id="projets" class="categorie-section">
+            <h2 class="categorie-titre">Mes Projets</h2>
+            <div class="projets-grille">
+                <article class="projet-carte">
+                    <div>
+                        <span class="projet-badge">Projet Phare · Studio & Web</span>
+                        <h3>LEGENDEAD — Studio Minecraft</h3>
+                        <p>
+                            Création d'un studio de serveurs Minecraft (BlackRoast, GunScarZ, BeginiTh) et développement
+                            complet de son site web : système d'authentification (classique & Google), espace membre,
+                            liaison de compte en jeu (<code>/link</code>) et gestion des partenaires.
+                        </p>
+                        <div class="projet-tags">
+                            <span class="tag">HTML / CSS</span>
+                            <span class="tag">PHP / SQL</span>
+                            <span class="tag">Java / Minecraft</span>
+                            <span class="tag">API / OAuth</span>
+                        </div>
+                    </div>
+                    <a href="https://legendead.fr" target="_blank" class="projet-lien">Visiter legendead.fr ↗</a>
+                </article>
+
+                <article class="projet-carte">
+                    <div>
+                        <span class="projet-badge">Projet Web · BTS SIO</span>
+                        <h3>Portfolio Personnel</h3>
+                        <p>
+                            Conception et développement de mon portfolio professionnel pour présenter mon parcours en
+                            BTS SIO, mes compétences techniques, mes stages et ma veille technologique. Interface sombre
+                            responsive codée sur mesure.
+                        </p>
+                        <div class="projet-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3 (Flexbox / Grid)</span>
+                            <span class="tag">Responsive Design</span>
+                        </div>
+                    </div>
+                    <a href="#profil" class="projet-lien">Vous y êtes déjà ↑</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="stages" class="categorie-section">
+            <h2 class="categorie-titre">Mes Stages</h2>
+            <div class="contenu-zone">
+
+                <p></p>
+            </div>
+        </section>
+
+        <section id="certifications" class="categorie-section">
+            <h2 class="categorie-titre">Certifications</h2>
+            <div class="contenu-zone">
+
+                <p></p>
+            </div>
+        </section>
+
+        <section id="veille" class="categorie-section">
+            <h2 class="categorie-titre">Veille Technologique</h2>
+            <div class="contenu-zone">
+
+                <p></p>
+            </div>
+        </section>
+
+        <section id="cv" class="categorie-section">
+            <h2 class="categorie-titre">Mon CV</h2>
+            <div class="contenu-zone">
+                <p></p>
+            </div>
+        </section>
+
+        <section id="passions" class="categorie-section">
+            <h2 class="categorie-titre">Mes Passions</h2>
+            <div class="contenu-zone">
+                <p></p>
+            </div>
+        </section>
