@@ -243,51 +243,62 @@
             cursor: none;
         }
 
-        /* Conteneur du faux curseur cyberpsychose */
+        /* Curseur principal qui glitche */
         #cyber-cursor {
             position: fixed;
             top: 0;
             left: 0;
-            width: 32px;
-            height: 32px;
+            width: 28px;
+            height: 28px;
             pointer-events: none;
-            /* Permet de cliquer à travers */
-            z-index: 9999;
+            z-index: 10000;
             display: none;
         }
 
-        /* Animation de glitch sur le faux curseur */
         #cyber-cursor.active {
             display: block;
-            animation: cursor-psycho 0.1s infinite;
+            animation: cursor-psycho 0.08s infinite;
+        }
+
+        /* Fantômes figés de la traînée Sandevistan */
+        .sandevistan-ghost {
+            position: fixed;
+            width: 28px;
+            height: 28px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: ghost-fade 0.35s forwards ease-out;
+        }
+
+        @keyframes ghost-fade {
+            0% {
+                opacity: 0.85;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(0.85);
+            }
         }
 
         @keyframes cursor-psycho {
             0% {
-                filter: drop-shadow(-4px 0 #ff003c) drop-shadow(4px 0 #00f3ff);
-                transform: translate(0, 0) scale(1);
-            }
-
-            25% {
-                filter: drop-shadow(5px -3px #00f3ff) drop-shadow(-5px 3px #fcee09);
-                transform: translate(-6px, 4px) scale(1.2) skew(-15deg);
+                transform: translate(0, 0);
+                filter: drop-shadow(-3px 0 #ff003c) drop-shadow(3px 0 #00f3ff);
             }
 
             50% {
-                filter: drop-shadow(-3px 4px #ff003c) drop-shadow(3px -4px #e7893c);
-                transform: translate(6px, -5px) scale(0.9) rotate(12deg);
-            }
-
-            75% {
-                filter: drop-shadow(4px 2px #fcee09) drop-shadow(-4px -2px #ff003c);
-                transform: translate(-4px, -4px) scale(1.15) skew(15deg);
+                transform: translate(-3px, 2px) skew(-10deg);
+                filter: drop-shadow(3px -2px #fcee09);
             }
 
             100% {
-                filter: drop-shadow(0 0 #e7893c);
-                transform: translate(3px, 3px) scale(1);
+                transform: translate(3px, -2px) skew(10deg);
+                filter: drop-shadow(-2px 3px #00ff66);
             }
         }
+
 
 
 
@@ -513,9 +524,9 @@
         </section>
     </main>
 
-    <!-- Faux curseur SVG qui prend le relais au survol -->
+    <!-- Curseur principal -->
     <div id="cyber-cursor">
-        <svg width="32" height="32" viewBox="0 0 24 24">
+        <svg width="28" height="28" viewBox="0 0 24 24">
             <path fill="#ffffff" stroke="#000000" stroke-width="1.5" d="M2 2l7 19 3-7 7-3z" />
         </svg>
     </div>
@@ -524,23 +535,55 @@
         const cyberCursor = document.getElementById('cyber-cursor');
         const cyberButtons = document.querySelectorAll('.btn-cyber');
 
-        // Suit la position exacte de la souris
-        document.addEventListener('mousemove', (e) => {
-            cyberCursor.style.left = e.clientX + 'px';
-            cyberCursor.style.top = e.clientY + 'px';
-        });
+        // Palette de couleurs néon façon Sandevistan
+        const sandevistanColors = ['#ff003c', '#00f3ff', '#fcee09', '#00ff66', '#e7893c'];
+        let isHoveringCyber = false;
+        let colorIndex = 0;
 
-        // Active/désactive l'effet sur tous les boutons ayant la classe .btn-cyber
+        // Détecte l'entrée et la sortie sur les boutons .btn-cyber
         cyberButtons.forEach(btn => {
             btn.addEventListener('mouseenter', () => {
+                isHoveringCyber = true;
                 cyberCursor.classList.add('active');
             });
             btn.addEventListener('mouseleave', () => {
+                isHoveringCyber = false;
                 cyberCursor.classList.remove('active');
             });
         });
+
+        // Génère la traînée Sandevistan quand la souris bouge sur le bouton
+        document.addEventListener('mousemove', (e) => {
+            if (!isHoveringCyber) return;
+
+            // Déplace le curseur principal
+            cyberCursor.style.left = e.clientX + 'px';
+            cyberCursor.style.top = e.clientY + 'px';
+
+            // Crée un clone figé à la position actuelle
+            const ghost = document.createElement('div');
+            ghost.classList.add('sandevistan-ghost');
+            ghost.style.left = e.clientX + 'px';
+            ghost.style.top = e.clientY + 'px';
+
+            // Choisit la couleur suivante dans la palette néon
+            const color = sandevistanColors[colorIndex % sandevistanColors.length];
+            colorIndex++;
+
+            ghost.innerHTML = `
+                <svg width="28" height="28" viewBox="0 0 24 24">
+                    <path fill="${color}" d="M2 2l7 19 3-7 7-3z"/>
+                </svg>
+            `;
+
+            document.body.appendChild(ghost);
+
+            // Supprime le clone du DOM une fois son animation terminée (350ms)
+            setTimeout(() => {
+                ghost.remove();
+            }, 350);
+        });
     </script>
-</body>
 
 </body>
 <footer>
