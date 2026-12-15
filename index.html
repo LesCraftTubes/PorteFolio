@@ -236,30 +236,59 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
-        /* Le bouton reste immobile, seule la souris fait une cyberpsychose */
+        /* Cache la vraie souris uniquement quand on survole le bouton */
         .btn-cyber:hover {
             background-color: #242424;
             color: #ffffff;
-            animation: cyberpsychosis-cursor 0.12s infinite;
+            cursor: none;
         }
 
-        @keyframes cyberpsychosis-cursor {
+        /* Conteneur du faux curseur cyberpsychose */
+        #cyber-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 32px;
+            height: 32px;
+            pointer-events: none;
+            /* Permet de cliquer à travers */
+            z-index: 9999;
+            display: none;
+        }
+
+        /* Animation de glitch sur le faux curseur */
+        #cyber-cursor.active {
+            display: block;
+            animation: cursor-psycho 0.1s infinite;
+        }
+
+        @keyframes cursor-psycho {
             0% {
-                cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'><path fill='%23e7893c' d='M2 2l7 19 3-7 7-3z'/></svg>") 2 2, auto;
+                filter: drop-shadow(-4px 0 #ff003c) drop-shadow(4px 0 #00f3ff);
+                transform: translate(0, 0) scale(1);
             }
 
-            33% {
-                cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'><path fill='%23ff003c' d='M5 1l7 19 3-7 7-3z'/><path fill='%2300f3ff' opacity='0.8' d='M1 4l7 19 3-7 7-3z'/></svg>") 5 1, auto;
+            25% {
+                filter: drop-shadow(5px -3px #00f3ff) drop-shadow(-5px 3px #fcee09);
+                transform: translate(-6px, 4px) scale(1.2) skew(-15deg);
             }
 
-            66% {
-                cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'><path fill='%2300f3ff' d='M0 5l7 19 3-7 7-3z'/><line x1='0' y1='10' x2='24' y2='10' stroke='%23ff003c' stroke-width='2'/></svg>") 0 5, auto;
+            50% {
+                filter: drop-shadow(-3px 4px #ff003c) drop-shadow(3px -4px #e7893c);
+                transform: translate(6px, -5px) scale(0.9) rotate(12deg);
+            }
+
+            75% {
+                filter: drop-shadow(4px 2px #fcee09) drop-shadow(-4px -2px #ff003c);
+                transform: translate(-4px, -4px) scale(1.15) skew(15deg);
             }
 
             100% {
-                cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 24 24'><path fill='%23ff003c' d='M2 2l7 19 3-7 7-3z'/></svg>") 2 2, auto;
+                filter: drop-shadow(0 0 #e7893c);
+                transform: translate(3px, 3px) scale(1);
             }
         }
+
 
 
         footer {
@@ -483,6 +512,36 @@
             </div>
         </section>
     </main>
+
+    <!-- Faux curseur SVG qui prend le relais au survol -->
+    <div id="cyber-cursor">
+        <svg width="32" height="32" viewBox="0 0 24 24">
+            <path fill="#ffffff" stroke="#000000" stroke-width="1.5" d="M2 2l7 19 3-7 7-3z" />
+        </svg>
+    </div>
+
+    <script>
+        const cyberCursor = document.getElementById('cyber-cursor');
+        const cyberButtons = document.querySelectorAll('.btn-cyber');
+
+        // Suit la position exacte de la souris
+        document.addEventListener('mousemove', (e) => {
+            cyberCursor.style.left = e.clientX + 'px';
+            cyberCursor.style.top = e.clientY + 'px';
+        });
+
+        // Active/désactive l'effet sur tous les boutons ayant la classe .btn-cyber
+        cyberButtons.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                cyberCursor.classList.add('active');
+            });
+            btn.addEventListener('mouseleave', () => {
+                cyberCursor.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
 </body>
 <footer>
     <div>© 2026 <strong>Tao <span class="accent">BART--BROUTIN</span></strong> · Portfolio BTS SIO</div>
