@@ -221,7 +221,7 @@
             background-color: #c97030;
         }
 
-        .btn-cyber {
+        /* .btn-cyber {
             display: block;
             margin: 30px auto;
             padding: 16px 36px;
@@ -237,13 +237,13 @@
         }
 
         /* Cache la vraie souris uniquement quand on survole le bouton */
-        .btn-cyber:hover {
+        /* .btn-cyber:hover {
             background-color: #242424;
             color: #ffffff;
             cursor: none;
-        }
+        } */
 
-        /* Curseur principal qui glitche */
+        /* Curseur principal qui glitche
         #cyber-cursor {
             position: fixed;
             top: 0;
@@ -253,24 +253,24 @@
             pointer-events: none;
             z-index: 10000;
             display: none;
-        }
+        } */
 
-        #cyber-cursor.active {
+        /* #cyber-cursor.active {
             display: block;
             animation: cursor-psycho 0.08s infinite;
-        }
+        } */
 
         /* Fantômes figés de la traînée Sandevistan */
-        .sandevistan-ghost {
+        /* .sandevistan-ghost {
             position: fixed;
             width: 28px;
             height: 28px;
             pointer-events: none;
             z-index: 9999;
             animation: ghost-fade 0.35s forwards ease-out;
-        }
+        } */
 
-        @keyframes ghost-fade {
+        /* @keyframes ghost-fade {
             0% {
                 opacity: 0.85;
                 transform: scale(1);
@@ -297,7 +297,7 @@
                 transform: translate(3px, -2px) skew(10deg);
                 filter: drop-shadow(-2px 3px #00ff66);
             }
-        }
+        }  */
 
 
 
@@ -524,8 +524,7 @@
         </section>
     </main>
 
-    <!-- Curseur principal -->
-    <div id="cyber-cursor">
+    <!-- <div id="cyber-cursor">
         <svg width="28" height="28" viewBox="0 0 24 24">
             <path fill="#ffffff" stroke="#000000" stroke-width="1.5" d="M2 2l7 19 3-7 7-3z" />
         </svg>
@@ -583,7 +582,7 @@
                 ghost.remove();
             }, 350);
         });
-    </script>
+    </script> -->
 
 </body>
 <footer>
